@@ -1,0 +1,29 @@
+
+name: HTML CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check HTML files
+        run: |
+          test -f index.html
+
+      - name: Check JavaScript
+        run: |
+          if [ -f script.js ]; then
+            node --check script.js
+          fi
+
+      - name: CI Success
+        run: echo "All checks passed!"
